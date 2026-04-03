@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Library Management System</h1>
+        <nav>
+            <button class="nav-btn" aria-label="Browse Books" onclick="showSection('book-section')">Browse Books</button>
+            <button class="nav-btn" aria-label="Add New Book" onclick="showSection('add-book-section')">Add New Book</button>
+            <button class="nav-btn" aria-label="Borrow/Return" onclick="showSection('borrow-return-section')">Borrow/Return</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Browse Books Section -->
+        <section id="book-section" class="section">
+            <div>
+                <input type="text" id="search-books" placeholder="Search books by title..." />
+            </div>
+            <h2>Available Books</h2>
+            <div id="book-grid"></div>
+        </section>
+
+        <!-- Add New Book Section -->
+        <section id="add-book-section" class="section hidden">
+            <h2>Add a New Book</h2>
+            <input type="text" id="book-title" placeholder="Enter book title" class="input-field">
+            <input type="text" id="book-author" placeholder="Enter author" class="input-field">
+            <input type="text" id="book-category" placeholder="Enter category" class="input-field">
+            <input type="text" id="book-cover" placeholder="Enter cover image URL" class="input-field">
+            <button class="action-btn" onclick="addBook()">Add Book</button>
+        </section>
+
+        <!-- Borrow/Return Section -->
+        <section id="borrow-return-section" class="section hidden">
+            <h2>Borrow Book</h2>
+            <input type="text" id="borrow-title" placeholder="Enter book title to borrow" class="input-field" oninput="showBorrowSuggestions()">
+            <div id="borrow-suggestions"></div>
+            <button class="action-btn" onclick="borrowBook()">Borrow</button>
+            
+            <h2>Return Book</h2>
+            <input type="text" id="return-title" placeholder="Enter book title to return" class="input-field" oninput="showReturnSuggestions()">
+            <div id="return-suggestions"></div>
+            <button class="action-btn" onclick="returnBook()">Return</button>
+
+            <p id="borrow-return-message" class="message"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Library Management System &copy; 2024</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

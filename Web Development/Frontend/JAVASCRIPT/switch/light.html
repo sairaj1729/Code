@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .center{
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn{
+            padding: 14px;
+            margin-top: 10px;
+            
+        }
+    </style>
+</head>
+<body>
+    <img id="bulb" src="img/off.png" class="center" alt="off">
+    <button id="btn" class="center btn">Turn ON</button>
+
+    <script>
+        const btn=document.getElementById("btn")
+        const bulb=document.getElementById("bulb")
+        btn.addEventListener("click" , togglebulb)
+
+        function togglebulb(e){
+            console.log(e)
+            if(btn.textContent.includes("ON")){
+                bulb.src="img/on.png"
+                btn.textContent="Turn OFF"
+            }
+            else{
+                bulb.src="img/off.png"
+                btn.textContent="Turn ON"
+            }
+        }
+    </script>
+</body>
+</html>

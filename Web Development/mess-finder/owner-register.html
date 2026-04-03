@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Finder - Owner Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Mess Finder</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">User Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="login-container">
+        <h1>Mess Owner Registration</h1>
+        <form id="ownerRegisterForm">
+            <label for="ownerUsername">Owner Username:</label>
+            <input type="text" id="ownerUsername" required>
+
+            <label for="ownerPassword">Password:</label>
+            <input type="password" id="ownerPassword" required>
+
+            <label for="messName">Mess Name:</label>
+            <input type="text" id="messName" required>
+
+            <label for="ownerCuisine">Cuisine Type:</label>
+            <select id="ownerCuisine" required>
+                <option value="" disabled selected>Select Cuisine</option>
+                <option value="Indian">Indian</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Italian">Italian</option>
+                <option value="Mexican">Mexican</option>
+                <!-- Add more cuisines as needed -->
+            </select>
+
+            <label for="address">Address:</label>
+            <input type="text" id="address" required>
+
+            <label for="menuItem">Menu Item:</label>
+            <input type="text" id="menuItem" required>
+
+            <label for="menuPrice">Price:</label>
+            <input type="number" id="menuPrice" required>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('ownerRegisterForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            // Get input values
+            const username = document.getElementById('ownerUsername').value;
+            const password = document.getElementById('ownerPassword').value;
+            const messName = document.getElementById('messName').value;
+            const cuisine = document.getElementById('ownerCuisine').value; // Updated to get value from dropdown
+            const address = document.getElementById('address').value; // Address field
+            const menuItem = document.getElementById('menuItem').value;
+            const menuPrice = document.getElementById('menuPrice').value;
+
+            // Store owner details and menu in localStorage
+            let ownersData = JSON.parse(localStorage.getItem('ownersData')) || {};
+            if (!ownersData[username]) {
+                ownersData[username] = { password, messName, cuisine, address, menu: [] };
+            }
+            ownersData[username].menu.push({ item: menuItem, price: menuPrice });
+
+            localStorage.setItem('ownersData', JSON.stringify(ownersData));
+
+            alert(`Registration Successful! ${messName} menu updated with ${menuItem} - $${menuPrice}`);
+
+            // Redirect to search messes page after registration
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

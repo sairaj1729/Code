@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Finder - Modify Menu</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Mess Finder</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#search">Search Messes</a></li>
+            <li><a href="owner-login.html">Mess Owners</a></li>
+            <li><a href="login.html">Login/Register</a></li>
+        </ul>
+    </nav>
+
+    <div class="modify-menu-container">
+        <h1>Modify Menu</h1>
+        <div id="menuItemsContainer"></div>
+
+        <h2>Add New Menu Item</h2>
+        <form id="addMenuItemForm">
+            <label for="newMenuItem">Menu Item:</label>
+            <input type="text" id="newMenuItem" required>
+
+            <label for="newMenuPrice">Price:</label>
+            <input type="number" id="newMenuPrice" required>
+
+            <button type="submit">Add Item</button>
+        </form>
+
+        <button id="saveChangesButton">Save Changes</button>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const ownerUsername = urlParams.get('owner');
+
+        // Fetch owners data from localStorage
+        const ownersData = JSON.parse(localStorage.getItem('ownersData')) || {};
+        const ownerData = ownersData[ownerUsername];
+
+        // Display current menu items
+        const menuItemsContainer = document.getElementById('menuItemsContainer');
+        ownerData.menu.forEach(item => {
+            const itemDiv = document.createElement('div');
+            itemDiv.innerHTML = `
+                <p>${item.item} - $${item.price} <button class="remove-item">Remove</button></p>
+            `;
+            menuItemsContainer.appendChild(itemDiv);
+        });
+
+        // Add new menu item
+        document.getElementById('addMenuItemForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const newMenuItem = document.getElementById('newMenuItem').value;
+            const newMenuPrice = document.getElementById('newMenuPrice').value;
+
+            ownerData.menu.push({ item: newMenuItem, price: newMenuPrice });
+            localStorage.setItem('ownersData', JSON.stringify(ownersData)); // Save updated data
+
+            // Add item to display
+            const newItemDiv = document.createElement('div');
+            newItemDiv.innerHTML = `
+                <p>${newMenuItem} - $${newMenuPrice} <button class="remove-item">Remove</button></p>
+            `;
+            menuItemsContainer.appendChild(newItemDiv);
+            document.getElementById('newMenuItem').value = ''; // Clear input
+            document.getElementById('newMenuPrice').value = ''; // Clear input
+        });
+
+        // Remove menu item functionality
+        menuItemsContainer.addEventListener('click', function(event) {
+            if (event.target.classList.contains('remove-item')) {
+                const itemElement = event.target.parentElement;
+                const itemText = itemElement.innerText.split(' - ')[0];
+                ownerData.menu = ownerData.menu.filter(item => item.item !== itemText);
+                localStorage.setItem('ownersData', JSON.stringify(ownersData)); // Save updated data
+                itemElement.remove();
+            }
+        });
+
+        // Save changes button (optional if you want to save manually)
+        document.getElementById('saveChangesButton').addEventListener('click', function() {
+            localStorage.setItem('ownersData', JSON.stringify(ownersData));
+            alert('Changes saved!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            height: 50vh;
+            width: 70vw;
+            background-color: blueviolet;
+        }
+        .box{
+            height: 5vh;
+            width: 7vw;
+            background-color: aqua;
+            /* animation-name: abc;
+            animation-duration: 3s;
+            animation-delay: 1s;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite; */
+            animation: abc 3s ease-in-out 1s infinite alternate-reverse ;
+        }
+        @keyframes abc {
+            from{
+                background-color: red;
+            }
+            to{
+                transform: translateX(1000px);
+                background-color: yellow;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            BOX
+        </div>
+    </div>
+</body>
+</html>

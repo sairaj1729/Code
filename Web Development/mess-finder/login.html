@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Finder - User Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Mess Finder</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="owner-login.html">Owner Login</a></li>
+            <li><a href="dashboard.html">Profile</a></li>
+        </ul>
+    </nav>
+
+    <div class="login-container">
+        <h1>User Login</h1>
+        <form id="userLoginForm">
+            <label for="userEmail">Email:</label>
+            <input type="email" id="userEmail" required>
+            <label for="userPassword">Password:</label>
+            <input type="password" id="userPassword" required>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="register.html">Register here</a></p>
+    </div>
+
+    <script>
+        document.getElementById('userLoginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            // Simulate successful login (you should replace this with actual login logic)
+            const email = document.getElementById('userEmail').value;
+            const password = document.getElementById('userPassword').value;
+
+            // You can add real authentication logic here
+
+            // Redirect to the search messes page upon successful login
+            window.location.href = 'index.html'; // Redirect to search messes page
+        });
+    </script>
+</body>
+</html>

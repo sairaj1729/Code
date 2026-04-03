@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .red{
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box" style="display: flex;">This is a box</div>
+    </div>
+    <script>
+        // let div= document.createElement("div");
+        // div.innerHTML= "This is innner html";
+        // document.querySelector(".container").after(div)
+        let cont= document.querySelector(".container");
+        cont.insertAdjacentHTML("beforeend", "<b> Bhupendra jogi</b>")
+    </script>
+</body>
+</html>

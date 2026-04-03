@@ -1,0 +1,2 @@
+//array
+1.Unique occurence-https://leetcode.com/problems/unique-number-of-occurrences/

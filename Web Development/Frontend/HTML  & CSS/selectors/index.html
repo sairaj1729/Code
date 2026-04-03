@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    /* .box:first-child{
+background-color: red;
+
+    }
+.box:first-line{
+    background-color: red;
+} */
+.boxes::before{
+    content: "Bhupendra Jogi";
+}
+.boxes::After{
+    content: "Ayein!!";
+    
+}
+::selection{
+    color: aqua;
+    background-color: black;
+}
+.box::first-letter{
+    color:rgb(200, 10, 67);
+    font-size: 45px;
+}
+input::placeholder{
+ color:aqua;
+}
+
+</style>
+</head>
+<body>
+    <div class="boxes">
+        <div class="box">I am a Fisrt Box</div>
+        <div class="box">I am A box</div>
+        <div class="box">I am A box</div>
+        <div class="box">I am A box</div>
+       <input type="text" placeholder="Enter Text here">
+    </div>
+</body>
+</html>

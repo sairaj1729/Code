@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Finder - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Mess Finder</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#search">Search Messes</a></li>
+            <li><a href="owner-login.html">Mess Owners</a></li>
+            <li><a href="dashboard.html">Profile</a></li>
+            <li><a href="login.html">Login/Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <header>
+        <h1>Find Your Perfect Mess</h1>
+        <input type="text" id="searchBar" placeholder="Search by food, cuisine, or mess name">
+    </header>
+
+    <label for="cuisineFilter">Filter by Cuisine:</label>
+    <select id="cuisineFilter">
+        <option value="all">All</option>
+        <option value="Indian">Indian</option>
+        <option value="Chinese">Chinese</option>
+        <option value="Italian">Italian</option>
+        <option value="Mexican">Mexican</option>
+        <!-- Add more cuisines as needed -->
+    </select>
+
+    <!-- Mess List Section -->
+    <section id="messList"></section>
+
+    <script>
+        // Fetching owners data from localStorage
+        const ownersData = JSON.parse(localStorage.getItem('ownersData')) || {};
+
+        // Function to calculate average rating
+        function calculateAverageRating(messName) {
+            const reviews = JSON.parse(localStorage.getItem('reviews')) || {};
+            if (reviews[messName]) {
+                const ratings = reviews[messName].map(review => review.rating);
+                const sum = ratings.reduce((acc, rating) => acc + rating, 0);
+                return (sum / ratings.length).toFixed(1); // Returning average rating
+            }
+            return 0; // Default if no reviews
+        }
+
+        // Generate mess cards based on the owners data
+        const messList = document.getElementById('messList');
+        for (const owner in ownersData) {
+            const { messName, cuisine, address, menu } = ownersData[owner];
+            const averageRating = calculateAverageRating(messName); // Calculate average rating
+            const messCard = document.createElement('div');
+            messCard.className = 'mess-card';
+            messCard.setAttribute('data-name', messName.toLowerCase());
+            messCard.setAttribute('data-cuisine', cuisine.toLowerCase()); // Added data-cuisine attribute
+
+            // Store menu items in a data attribute for searching
+            const menuItems = menu.map(item => item.item.toLowerCase()).join(', ');
+            messCard.setAttribute('data-menu', menuItems); // Store menu items in a data attribute
+
+            messCard.innerHTML = `
+                <h2>${messName}</h2>
+                <p>Cuisine: ${cuisine}</p>
+                <p>Address: ${address}</p>
+                <p>Rating: ${averageRating}</p>
+                <p>Menu: ${menu.map(item => `${item.item} - Rs.${item.price}`).join(', ')}</p>
+                <a href="mess-profile.html?name=${messName}">View Details</a>
+            `;
+            messList.appendChild(messCard);
+        }
+
+        // Function to filter messes
+        function filterMesses() {
+            const query = document.getElementById('searchBar').value.toLowerCase();
+            const selectedCuisine = document.getElementById('cuisineFilter').value.toLowerCase();
+            const messCards = document.querySelectorAll('.mess-card');
+
+            messCards.forEach(function(card) {
+                const name = card.dataset.name.toLowerCase();
+                const cuisine = card.dataset.cuisine.toLowerCase();
+                const menuItems = card.dataset.menu.toLowerCase();
+
+                // Check if the mess matches the search query
+                const matchesQuery = name.includes(query) || menuItems.includes(query);
+
+                // Check if the mess matches the selected cuisine
+                const matchesCuisine = selectedCuisine === 'all' || cuisine === selectedCuisine;
+
+                // Show or hide the card based on the filters
+                if (matchesQuery && matchesCuisine) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Event listeners for filtering
+        document.getElementById('searchBar').addEventListener('keyup', filterMesses);
+        document.getElementById('cuisineFilter').addEventListener('change', filterMesses);
+    </script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+/* General Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #f4f4f4, #e9ecef);
+        background-image: url("/images/image1.jpg"); /* Example image path */
+        background-size: cover;
+        /* background-position: center; */
+        background-repeat: no-repeat;
+        color: #fff; /* Example text color for contrast */
+
+    
+}
+
+
+/* Navbar Styles */
+.navbar {
+    background-color: #0066cc;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.nav-logo {
+    font-size: 24px;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: #004d99;
+    color: #ffcc00;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Search Bar */
+#searchBar {
+    padding: 10px;
+    width: 80%;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    
+}
+
+
+#searchBar:hover{
+    opacity: 1;
+
+}
+
+/* Styles for the label */
+label[for="cuisineFilter"] {
+    margin-right: 15px; /* Spacing between label and dropdown */
+    font-weight: bold; /* Make label text bold */
+    color: #ffffff; /* White text color for visibility */
+    font-size: 18px; /* Font size for better readability */
+}
+
+/* Styles for the select dropdown */
+#cuisineFilter {
+    background-color: #8c8f9f; /* Dark slate blue background */
+    color: white; /* White text for contrast */
+    border: none; /* No border */
+    border-radius: 5px; /* Slightly rounded corners */
+    padding: 10px; /* Padding inside the dropdown */
+    font-size: 16px; /* Font size for readability */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s ease; /* Smooth transition for hover effects */
+}
+
+
+
+/* Style for the dropdown options */
+#cuisineFilter option {
+    background-color: #8c8f9f; /* Match the dropdown background */
+    color: white; /* White text for options */
+}
+
+
+
+
+
+
+/* Flex container for mess cards */
+#messList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 10px;
+}
+
+/* Mess Card Styles */
+.mess-card {
+    background: white;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 200px;
+}
+
+.mess-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.mess-card h2 {
+    font-size: 20px;
+    margin: 0 0 10px;
+    color: #333;
+}
+
+.mess-card p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.mess-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #0066cc;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.mess-card a:hover {
+    background-color: #004d99;
+}
+
+/* Mess Profile Container */
+.mess-profile-container {
+    padding: 20px;
+    background: white;
+    border-radius: 5px;
+    margin: 20px auto;
+    width: 80%;
+    color: black;
+    max-height: 80vh; /* Set maximum height to 100% of the viewport height */
+    overflow-y: auto; /* Add vertical scroll if content overflows */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Login Container */
+.login-container {
+    width: 350px;  /* Increased width for better input visibility */
+    margin: 50px auto;
+    padding: 30px;  /* Increased padding for a more comfortable layout */
+    background: #f9f9f9;  /* Softer background for a cleaner look */
+    border-radius: 10px;  /* Increased border-radius for smoother corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);  /* Softer and larger shadow */
+}
+
+.login-container h1 {
+    text-align: center;
+    font-size: 24px;  /* Increased font size for better readability */
+    color: #333;  /* Softer color for text */
+}
+
+.login-container label {
+    display: block;
+    margin: 15px 0 5px;
+    font-size: 14px;  /* Clearer font size for labels */
+    color: #555;  /* Softer color for labels */
+}
+
+.login-container input {
+    width: 95%;
+    padding: 12px;  /* More padding for better UX */
+    margin-bottom: 20px;  /* Increased margin for better spacing */
+    border: 1px solid #ccc;
+    border-radius: 8px;  /* Smoother edges */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);  /* Softer inset shadow */
+    background-color: #f2f2f2;  /* Lighter background for input fields */
+    transition: border-color 0.3s ease;  /* Smoother transition on focus */
+}
+
+.login-container input:focus {
+    border-color: #0066cc;
+    outline: none;  /* Removing default outline */
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;  /* Better padding for button */
+    background: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;  /* Better font size */
+    transition: background-color 0.3s ease;
+    cursor: pointer;  /* Clear pointer on hover */
+}
+
+.login-container button:hover {
+    background-color: #004d99;
+}
+
+.login-container p{
+    color: black;
+}
+/* Modify Menu Styles */
+.modify-menu-container {
+    max-width: 650px;  /* Increased max-width */
+    margin: 30px auto;
+    padding: 30px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    color: black;
+}
+
+/* Add/Remove and Save Changes Button Styles */
+.modify-menu-container button {
+    padding: 10px 20px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect for buttons */
+.modify-menu-container button:hover {
+    background-color: #004d99;
+    transform: translateY(-2px);
+}
+
+/* Focus effect for buttons (accessibility) */
+.modify-menu-container button:focus {
+    outline: none;
+    box-shadow: 0 0 5px 2px rgba(0, 102, 204, 0.5);
+}
+
+/* Remove Button */
+.modify-menu-container button.remove-item {
+    background-color: #e74c3c;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Hover effect for remove buttons */
+.modify-menu-container button.remove-item:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
+
+
+.modify-menu-container h1 {
+    text-align: center;
+    font-size: 24px;
+    color: #333;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.menu-item input {
+    width: 75%;  /* Slightly increased width */
+    padding: 10px;  /* Increased padding */
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.menu-item input:focus {
+    border: 2px solid #0066cc;
+    box-shadow: 0 2px 6px rgba(0, 102, 204, 0.2);  /* Softer shadow */
+}
+
+.menu-item button {
+    background: #e74c3c;
+    border: none;
+    color: white;
+    padding: 8px 12px;  /* Slightly larger buttons */
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu-item button:hover {
+    background-color: #c0392b;
+}
+
+/* Search Button */
+.go-to-search {
+    margin-top: 25px;  /* Increased margin */
+    text-align: center;
+}
+
+.search-button {
+    background-color: #0066cc;
+    color: white;
+    padding: 12px 20px;  /* Larger padding for better UX */
+    text-decoration: none;
+    border-radius: 30px;  /* Smoother border */
+    transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: #004d99;
+}
+
+/* Review Form Styles */
+.review-form {
+    margin-top: 30px;  /* Increased margin */
+    text-align: center;
+}
+
+.review-form textarea {
+    width: 90%;  /* Wider textarea */
+    padding: 20px;  /* Larger padding for comfort */
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;  /* More margin */
+    transition: box-shadow 0.2s ease;
+}
+
+.review-form textarea:focus {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-form button {
+    padding: 12px 20px;  /* Larger button for better interaction */
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.review-form button:hover {
+    background-color: #004d99;
+}
+
+
+/* Responsive Design for Mobile */
+@media (max-width: 600px) {
+    #searchBar {
+        width: 100%;
+    }
+
+    .mess-card {
+        width: 90%;
+        margin: 20px auto;
+    }
+
+    .mess-profile-container, .login-container {
+        width: 90%;
+    }
+}

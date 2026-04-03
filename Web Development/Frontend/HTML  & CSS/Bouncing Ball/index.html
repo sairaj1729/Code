@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball</title>
+    <style>
+        .container{
+            background-color: blueviolet;
+            height: 60vh;
+            width: 80vw;
+            display: flex;
+            
+        }
+        .ball{
+            background-color: red;
+            height: 50px;
+            width: 50px;
+            align-self: flex-end;
+            border-radius: 100%;
+            animation-name: forward, bounce;
+animation-duration: 2.5s, 2s;
+            /* animation: forward 2s; */
+            
+        }
+        @keyframes bounce{
+            from{
+                transform: translateY(0vh);
+                /* transform: translateX(30vw); */
+            }
+            to{
+                /* transform: translateX(0vw); */
+                transform: translateY(-40vh);
+
+                
+            }
+        }
+
+        @keyframes forward{
+            from{
+                transform: translateX(0vh);
+            }
+            to{
+                transform: translateX(40vh);
+            }
+        } 
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ball"></div>
+    </div>
+</body>
+</html

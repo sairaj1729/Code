@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Finder - Owner Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Mess Finder</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">User Login</a></li>
+            <li><a href="dashboard.html">Profile</a></li>
+        </ul>
+    </nav>
+
+    <div class="login-container">
+        <h1>Mess Owner Login</h1>
+        <form id="ownerLoginForm">
+            <label for="ownerUsername">Owner Username:</label>
+            <input type="text" id="ownerUsername" required>
+            <label for="ownerPassword">Password:</label>
+            <input type="password" id="ownerPassword" required>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="owner-register.html">Register here</a></p>
+    </div>
+
+    <script>
+        document.getElementById('ownerLoginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const username = document.getElementById('ownerUsername').value;
+            const password = document.getElementById('ownerPassword').value;
+
+            // Fetch owners data from localStorage
+            const ownersData = JSON.parse(localStorage.getItem('ownersData')) || {};
+
+            // Check if the username exists and password matches
+            if (ownersData[username] && ownersData[username].password === password) {
+                // Successful login, redirect to Modify Menu page
+                window.location.href = 'modify-menu.html?owner=' + encodeURIComponent(username);
+            } else {
+                alert('Invalid username or password. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
